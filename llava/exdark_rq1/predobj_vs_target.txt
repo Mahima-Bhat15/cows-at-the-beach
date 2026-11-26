@@ -1,0 +1,14 @@
+[ERRORS - LLaVA named another annotated object (named = its answer, other = true target)] n=204
+  median OAL named object 2.31 | other object 1.96 | Wilcoxon on log(OAL+0.01) p=0.00026
+  median attribution mass named 0.249 | other 0.090
+  median box area (fraction of canvas) named 0.099 | other 0.040
+  share where named object has higher OAL: 64.7% | higher mass: 88.2%
+
+[CONTROL - correct answers, >=2 annotated classes (named = target, other = largest other object)] n=205
+  median OAL named object 2.10 | other object 1.71 | Wilcoxon on log(OAL+0.01) p=1.26e-06
+  median attribution mass named 0.218 | other 0.106
+  median box area (fraction of canvas) named 0.110 | other 0.058
+  share where named object has higher OAL: 69.3% | higher mass: 75.6%
+
+consistency: median(rerun target OAL / earlier target OAL) on control = 1.01 (1.0 = identical boxes/normalisation)
+Caveat: the map is for the predicted letter, so it should follow whatever LLaVA names; this describes the mechanism, not a separate test. OAL is area-confounded, so read it with the mass and area lines.
