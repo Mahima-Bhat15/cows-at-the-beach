@@ -1,8 +1,7 @@
 # Qwen3-VL-8B (Aditi)
 
 Qwen3-VL-8B-Instruct, end to end, on the same data, prompt and analyses as the other models.
-The prompt wording is identical to LLaVA's (letters A–I for ImageNet-9, A–L for ExDark);
-the answer is the arg-max over the option letters' logits at the first answer position.
+The answer to the query is the arg-max over the option letters' logits at the first answer position.
 
 | Script | RQ | GPU | What it does | Output (`results/qwen3vl/…`) |
 |---|---|---|---|---|
@@ -17,17 +16,9 @@ the answer is the arg-max over the option letters' logits at the first answer po
 
 All run scripts are resumable (rows already in the CSV are skipped) and take `--limit…` flags for smoke tests.
 
-## Heatmaps: what changed from the pilot, and how the method is chosen
+## Heatmaps
 
-The pilot's maps were **not object-selective**: median OAL 0.92 on correct Original answers,
-only 42% above 1. There were two reasons:
-
-1. **It missed part of the evidence.** Qwen3-VL feeds features from intermediate vision layers
-   straight into the first language-model layers ("DeepStack"). The pilot only took gradients at
-   the language model's input embeddings, which skips those paths.
-2. **The grid was too coarse.** The default 256 × 256 input gives an 8 × 8 token grid on ImageNet-9.
-
-Now every image is resized (aspect kept) to about 448 × 448 pixels, giving a 14 × 14 token grid on
+Every image is resized (aspect kept) to about 448 × 448 pixels, giving a 14 × 14 token grid on
 ImageNet-9, the same as ViT-B/16's patch grid. One forward pass records the main merger, every
 DeepStack merger and two vision blocks. One backward pass per explained letter then gives six maps:
 
@@ -39,7 +30,7 @@ DeepStack merger and two vision blocks. One backward pass per explained letter t
 | `gradnorm_main` | main merger output, ‖grad‖ | Kacy's LLaVA method, for comparison |
 | `gradcam_vitL{k}` | vision block k (first DeepStack layer, last block), Grad-CAM | 2× finer grid |
 
-**Pick the reported method with the deletion test**, as Sahana's README says, not by which overlay
+We pick the reported method with the deletion test, not by which overlay
 looks best. `analyze.py deletion` writes `chosen_method.txt`: the largest mean gain over random
 deletion. Every other analysis reads that file, or you can pass `--method` to override it.
 All methods' OAL is in the CSVs, so changing the choice later only means rerunning the analysis.
@@ -89,9 +80,3 @@ QWEN_TINY_TEST=1 python run_in9.py --data_root <tiny fake bg_challenge> --out_di
 `QWEN_TINY_TEST=1` swaps in a tiny random-weight Qwen3-VL (`tests/tiny_model.py`). Every script
 above has been run end to end this way, so the plumbing works. It says nothing about real accuracy.
 
-## Results so far
-
-* **Pilot, 256 px** (`results/qwen3vl/pilot_256px/`): accuracy 98.4 / 94.8 / 91.8% (Original /
-  Mixed-Same / Mixed-Rand). BG-Gap 3.0 points [2.2, 3.8], the smallest of the four models.
-  Attribution on 300 objects was not object-selective (see above), so its RQ1/RQ2 numbers should not be reported.
-* **Full runs:** pending on Sol (scripts above).

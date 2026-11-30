@@ -7,7 +7,7 @@ letter and the target letter (as in the ViT-B/16 and LLaVA analyses).
   python run_exdark.py                                   # downloads the HF zip once
   python run_exdark.py --exdark_zip /scratch/$USER/ExDark.zip --limit 40   # smoke test
 
-Outputs (out_dir): exdark_test_per_image.csv (one row per image, LLaVA's columns + per-method OAL)
+Outputs (out_dir): exdark_test_per_image.csv (one row per image, columns + per-method OAL)
                    exdark_boxes.csv (boxes of the test images, so analysis needs no zip)
                    maps/
 """

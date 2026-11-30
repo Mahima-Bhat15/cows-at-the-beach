@@ -1,7 +1,6 @@
 #!/usr/bin/env python
 """
-ExDark context ablation for Qwen3-VL-8B (forward passes only), the same five views as
-Sahana's context_ablation.py and Kacy's c2_ctx_run.py:
+ExDark context ablation for Qwen3-VL-8B (forward passes only)
   full | obj_only (outside target boxes blurred) | obj_crop (square crop around target)
   no_target (target boxes blurred) | no_objects (all annotated boxes blurred)
 

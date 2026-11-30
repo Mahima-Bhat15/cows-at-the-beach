@@ -1,0 +1,26 @@
+model,analysis,status,detail
+CLIP RN50,in9 OAL,per-image,"Grad-CAM, 4050 images per variant"
+CLIP RN50,in9 row->id alignment check,ok,100% of 12150 OAL-file images agree with the row-order pairing
+CLIP RN50,in9 classification,per-image,pairing by row order (files sorted)
+LLaVA-1.5-7B,in9 classification + OAL,per-image,"grad-norm at projector output, all 3 x 4,050"
+Qwen3-VL-8B,in9 classification + OAL,per-image,"448 px, method gi_main"
+CLIP ViT-B/16,in9 classification,summary only,results/clip_vitb16/imagenet9 has accuracy.csv + summaries; per-image predictions not in repo
+CLIP ViT-B/16,in9 OAL,summary only,Grad-CAM L11 summary; RQ3 paired OAL shift needs per-image file
+LLaVA-1.5-7B,exdark RQ1,per-image,2531 test images
+Qwen3-VL-8B,exdark RQ1,per-image,method gi_main
+CLIP RN50,exdark RQ1,per-image,2531 test images (2531 usable for OAL)
+CLIP ViT-B/16,exdark RQ1,summary only,rq1_tests.csv; per-image OAL not in repo
+LLaVA-1.5-7B,exdark RQ1 recomputation check,ok,max |median_diff| difference vs Kacy's rq1_tests.csv = 0
+CLIP RN50,exdark RQ1 recomputation check,ok,max |median_diff| difference vs teammate's rq1_tests.csv = 0
+LLaVA-1.5-7B,rq2 degradation sweep,pending,"script written, not run yet"
+Qwen3-VL-8B,rq2 degradation sweep,per-image,1008 images
+CLIP RN50,rq2 degradation sweep,missing,use common/degrade.py on rq2_image_list.csv
+CLIP ViT-B/16,rq2 degradation sweep,missing,use common/degrade.py on rq2_image_list.csv
+CLIP RN50,exdark context ablation,missing,optional extra (not in the proposal)
+CLIP ViT-B/16,exdark context ablation,per-image,2531 images
+LLaVA-1.5-7B,exdark context ablation,per-image,2531 images
+Qwen3-VL-8B,exdark context ablation,per-image,2531 images
+CLIP RN50,exdark deletion test,summary,clip_rn50/results/exdark/attribution/full/deletion/deletion_summary.csv
+CLIP ViT-B/16,exdark deletion test,summary,results/clip_vitb16/exdark_deletion/blur_summary.csv
+LLaVA-1.5-7B,exdark deletion test,summary,llava/exdark_deletion/blur_summary.csv
+Qwen3-VL-8B,exdark deletion test,summary,results/qwen3vl/exdark_deletion/blur_summary.csv

@@ -1,17 +1,12 @@
 """
 Shared statistics for all four models (CSE598 Group 11).
 
-One implementation of every test in the proposal, so the four models are
-compared with the same definitions. Conventions follow what the ExDark
-analyses already use (Sahana's analyze_oal.compare, Kacy's rq2_an):
-
   * effect size for correct-vs-incorrect OAL: Cliff's delta = 2U/(n1 n2) - 1
     (> 0 means correct answers have HIGHER OAL); AUC = (delta + 1) / 2
   * bootstrap: percentile 95% CIs, B = 2000 (seeded), image-level resampling;
     paired designs resample images, keeping all of an image's conditions together
   * log(OAL + 0.01) wherever a log is needed (OAL can be exactly 0)
 
-CPU only: numpy, pandas, scipy, statsmodels.
 """
 import warnings
 

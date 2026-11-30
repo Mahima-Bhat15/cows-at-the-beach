@@ -1,19 +1,5 @@
 """
-Shared code for the Qwen3-VL-8B branch (CSE598 Group 11, Aditi).
-
-Everything that has to stay identical across the Qwen scripts lives here:
-model loading, input resolution, the multiple-choice prompt (same wording as
-LLaVA), letter scoring, data loading for ImageNet-9 and ExDark, the
-attribution methods, and OAL.
-
-Attribution: why it differs from the pilot
--------------------------------------------
-The pilot (pilot/qwen3vl_attribution.py) took gradient x input at the
-language model's `inputs_embeds`. Qwen3-VL also injects visual features from
-intermediate vision layers straight into the first LLM layers ("DeepStack").
-Those paths bypass `inputs_embeds`, so the pilot ignored part of the evidence.
-The pilot also ran at the default 256 x 256 input, which gives only an 8 x 8
-token grid for ImageNet-9.
+Shared code for the Qwen3-VL-8B branch
 
 Here a single forward pass records the main merger output, every DeepStack
 merger output, and chosen vision-block outputs, and one backward pass per
@@ -26,13 +12,6 @@ explained letter gives all of these maps at once:
   gradnorm_main  ||grad|| per token at the main merger output
                  (the method Kacy uses for LLaVA, for cross-model comparison)
   gradcam_vitL{k} Grad-CAM on vision block k, at patch resolution (2x finer)
-
-Which one to report is decided by the deletion test (deletion_test.py), the
-same rule Sahana uses: largest gain over random deletion, not nicest overlays.
-
-Token geometry (verified against the HF image processor, see tests/):
-  vision-block tokens are ordered (t, h/2, w/2, 2, 2), i.e. each 2x2 merge
-  window is contiguous; merged tokens are row-major on the (h/2, w/2) grid.
 """
 import os
 import re

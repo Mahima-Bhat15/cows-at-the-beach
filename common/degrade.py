@@ -1,15 +1,10 @@
-"""degrade.py - shared degradations for RQ2 (CSE598 Group 11). Deterministic: no RNG, so every model sees identical images.
+"""degrade.py - shared degradations for RQ2.
 
   darken(img, level): multiply pixel values by 0.5 / 0.25 / 0.10 for level 1 / 2 / 3  (mean brightness 50% / 25% / 10% of clean)
   blur(img, level):   Gaussian blur, sigma = 1% / 2% / 4% of the image's longest side for level 1 / 2 / 3
                       (a fixed fraction of the image, so it means the same thing whatever size a model resizes to;
                        about 2 / 4.5 / 9 px at 224 px and 3.4 / 6.7 / 13 px at 336 px)
 
-Apply to the ORIGINAL full-resolution image BEFORE the model's own resize/crop. Geometry never changes, so the
-ImageNet-9 fg_mask stays valid.
-
-    from degrade import CONDS, degrade
-    img_shifted = degrade(Image.open(path).convert("RGB"), "dark_2")
 """
 import numpy as np
 from PIL import Image, ImageFilter

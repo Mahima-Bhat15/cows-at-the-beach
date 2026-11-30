@@ -1,7 +1,6 @@
 #!/usr/bin/env python
 """
-Faithfulness check for the Qwen heatmap methods (decides which method we report),
-same design as Sahana's deletion_test.py and Kacy's c4_del_run.py:
+Faithfulness check for the Qwen heatmap methods 
 
 For each image, rank the 32x32-px token cells by each method's map (ViT-block maps are
 average-pooled 2x2 onto the same grid), replace the top 5/10/20/40% of cells with a

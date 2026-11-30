@@ -1,8 +1,5 @@
 #!/usr/bin/env python
 """
-CPU analysis for every Qwen3-VL-8B run. Output file names and columns match the
-ViT-B/16 and LLaVA analyses, so the slides and common/run_cross_model.py can treat
-all models the same way. All tests come from common/stats.py.
 
   python analyze.py deletion            # FIRST: choose the heatmap method (writes chosen_method.txt)
   python analyze.py in9                 # RQ1 + RQ3 on ImageNet-9
