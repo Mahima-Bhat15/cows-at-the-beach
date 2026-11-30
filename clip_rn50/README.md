@@ -219,3 +219,68 @@ Do not describe softmax similarity values as calibrated probabilities.
 - `confusion_VARIANT.png`: normalized confusion matrices.
 - `predictions_VARIANT.csv`: per-example labels, predictions, and similarity confidence.
 - `run_metadata.json`: model ID, prompts, seed, device, and BG-Gap.
+
+## Full ImageNet-9 OAL
+
+The pilot in `results/oal/` contains 90 images per variant. The updated OAL
+script also supports the full 4,050-image validation set for each variant:
+
+```bash
+cd /scratch/$USER/cows-at-the-beach
+sbatch --export=ALL,DATA_ROOT=/scratch/$USER/datasets/imagenet9/bg_challenge \
+  clip_rn50/slurm/run_clip_oal_full.slurm
+```
+
+Outputs are written to `clip_rn50/results/oal_full/`. This run performs 12,150
+forward/backward passes, so use the batch job rather than a login shell.
+
+## ExDark OAL and deletion evaluation
+
+The RN50 ExDark pipeline uses the same artifacts as the other three models:
+
+- The 2,531 usable image names from
+  `results/clip_vitb16/exdark_context/context_ablation.csv`.
+- The exact 600 deletion images from
+  `llava/exdark_deletion/deletion_long.csv`.
+- The same ExDark class order and single class prompts as ViT-B/16.
+- The same 5%, 10%, 20%, and 40% deletion fractions.
+- The same five random baselines and blurred-image fill.
+- Sahana's 224x224 cropped masks, ensuring identical OAL geometry.
+
+The processed ExDark images and masks are not stored in Git. Obtain read access
+to Sahana's processed project directory and set `EXDARK_PROJECT_ROOT` to the
+directory containing `data/exdark/processed/`:
+
+```bash
+cd /scratch/$USER/cows-at-the-beach
+
+EXDARK_PROJECT_ROOT=/path/to/sahana/cse598_vlm_project \
+  sbatch --export=ALL,EXDARK_PROJECT_ROOT \
+  clip_rn50/slurm/run_rn50_exdark_full.slurm
+```
+
+The job produces:
+
+```text
+clip_rn50/results/exdark/attribution/full/
+├── maps.npz
+├── run_predictions.csv
+├── accuracy.csv
+├── run_meta.json
+├── oal_table.csv
+├── oal_summary.csv
+├── rq1_tests.csv
+├── fig_rq1_violin.png
+├── deletion/
+│   ├── deletion_long.csv
+│   ├── deletion_summary.csv
+│   └── deletion_curves.png
+└── deletion_mean/
+    ├── deletion_long.csv
+    ├── deletion_summary.csv
+    └── deletion_curves.png
+```
+
+RN50 layer4 produces a 7x7 native Grad-CAM map. The pipeline bilinearly
+upsamples it to a 14x14 ranking grid so the deletion intervention removes the
+same 16x16 input regions used by the ViT-B/16 evaluation.
