@@ -1,0 +1,11 @@
+{
+  "model": "RN50-quickgelu",
+  "pretrained": "openai",
+  "n_images": 2531,
+  "accuracy": 0.7779533781114184,
+  "prompts": "single",
+  "gradcam_layer": "visual.layer4",
+  "saved_map_grid": "14x14",
+  "manifest": "results/clip_vitb16/exdark_context/context_ablation.csv",
+  "seconds": 134.6
+}
