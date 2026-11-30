@@ -62,6 +62,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--model-name", default="RN50-quickgelu")
     parser.add_argument("--pretrained", default="openai")
     parser.add_argument("--images-per-class", type=int, default=10)
+    parser.add_argument(
+        "--full-dataset",
+        action="store_true",
+        help="Evaluate every foreground shared by the requested variants.",
+    )
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument(
         "--cam-target", choices=("predicted", "true"), default="predicted",
@@ -304,7 +309,11 @@ def main() -> None:
         raise ValueError("Include original in --variants so a shared pilot subset can be chosen.")
     mask_dir = resolve_variant_dir(args.data_root, args.mask_variant)
     indices = {name: indexed_variant(path) for name, path in variant_dirs.items()}
-    keys = choose_pilot_keys(indices["original"], args.images_per_class, args.seed)
+    keys = (
+        sorted(indices["original"])
+        if args.full_dataset
+        else choose_pilot_keys(indices["original"], args.images_per_class, args.seed)
+    )
 
     missing = {
         variant: [key for key in keys if key not in indices[variant]]
@@ -378,7 +387,8 @@ def main() -> None:
         "model_name": args.model_name,
         "pretrained": args.pretrained,
         "variants": variants,
-        "images_per_class": args.images_per_class,
+        "images_per_class": "all" if args.full_dataset else args.images_per_class,
+        "full_dataset": args.full_dataset,
         "total_forward_backward_passes": len(frame),
         "cam_target": args.cam_target,
         "gradcam_layer": "visual.layer4",
