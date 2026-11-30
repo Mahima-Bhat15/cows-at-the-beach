@@ -1,0 +1,11 @@
+y ~ log_oal
+  log_oal coef=1.565 [1.360, 1.771]  p=3.07e-50  OR per e-fold OAL=4.785  pseudo-R2=0.158  n=2531
+
+y ~ log_oal + log_area
+  log_oal coef=1.663 [1.456, 1.871]  p=1.74e-55  OR per e-fold OAL=5.277  pseudo-R2=0.297  n=2531
+
+y ~ log_oal + log_area + C(cls)
+  log_oal coef=1.810 [1.562, 2.059]  p=2.89e-46  OR per e-fold OAL=6.111  pseudo-R2=0.451  n=2531
+
+y ~ log_oal + log_area + C(cls) + C(lighting)
+  log_oal coef=1.800 [1.549, 2.052]  p=9.56e-45  OR per e-fold OAL=6.051  pseudo-R2=0.463  n=2531

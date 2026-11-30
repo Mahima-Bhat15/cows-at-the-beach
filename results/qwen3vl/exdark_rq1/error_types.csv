@@ -1,0 +1,13 @@
+ground_truth,named_other_annotated_object,n_errors,named_unannotated_class,frac_named_other_annotated
+Bicycle,46,51,5,0.9019607843137255
+Boat,0,1,1,0.0
+Bottle,45,56,11,0.8035714285714286
+Bus,2,2,0,1.0
+Car,6,6,0,1.0
+Cat,8,12,4,0.6666666666666666
+Chair,65,76,11,0.8552631578947368
+Cup,20,34,14,0.5882352941176471
+Dog,16,32,16,0.5
+Motorbike,6,7,1,0.8571428571428571
+People,12,19,7,0.631578947368421
+Table,38,39,1,0.9743589743589743

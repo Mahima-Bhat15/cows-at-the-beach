@@ -1,0 +1,3 @@
+gradcam_main
+mean gain over random = 0.300 logits; beats random on 49% of images at 10% deletion
+WARNING: no method clearly beats random deletion; treat OAL results as weak.

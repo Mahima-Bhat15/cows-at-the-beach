@@ -1,0 +1,50 @@
+Accuracy by condition (n=2531), 95% bootstrap CI:
+  full         86.8%  [85.3, 88.1]
+  obj_only     95.3%  [94.4, 96.0]
+  obj_crop     93.8%  [92.9, 94.7]
+  no_target    26.4%  [24.7, 28.1]
+  no_objects   28.9%  [27.2, 30.7]
+
+full - obj_only: -8.5 pts [-9.8, -7.2], McNemar p=4.61e-37
+
+Categories (full vs obj_only blur):
+category
+object_sufficient    0.849
+context_misled       0.104
+both_fail            0.028
+context_needed       0.019
+
+Categories (full vs obj_crop) - robustness check:
+category_crop
+object_sufficient    0.856
+context_misled       0.082
+both_fail            0.050
+context_needed       0.011
+
+Median context_effect (margin full - obj_only): -0.625   (>0 = context helps on average)
+
+Per class:
+                n  acc_full  acc_obj_only  acc_obj_crop  acc_no_target  context_needed  context_misled  median_context_effect
+ground_truth                                                                                                                 
+Bottle        143     0.608         0.916         0.902          0.147           0.007           0.315                -10.125
+Table         102     0.618         0.922         0.804          0.333           0.029           0.333                 -5.312
+Chair         241     0.685         0.934         0.817          0.124           0.008           0.257                 -3.375
+Cup           114     0.702         0.974         0.912          0.307           0.000           0.272                 -7.062
+Bicycle       248     0.794         0.940         0.915          0.048           0.028           0.173                 -1.500
+People        207     0.908         0.976         0.957          0.502           0.005           0.072                 -1.000
+Dog           396     0.919         0.929         0.957          0.081           0.030           0.040                 -0.125
+Motorbike     103     0.932         0.874         0.951          0.097           0.087           0.029                 -1.750
+Cat           334     0.964         0.955         0.973          0.189           0.024           0.015                 -0.125
+Car           237     0.975         0.996         0.983          0.532           0.004           0.025                 -0.125
+Bus           127     0.984         0.992         0.984          0.039           0.008           0.016                 -0.500
+Boat          279     0.996         0.989         0.996          0.703           0.011           0.004                  0.375
+
+Spearman(OAL_target, context_effect) = -0.178 (p=1.6e-19); NEGATIVE expected if OAL is meaningful
+
+Attribution x outcome quadrants:
+                                n  median_context_effect  context_needed  context_misled
+quadrant                                                                                
+context_focused / correct     855                  -0.25           0.012           0.000
+context_focused / incorrect    61                 -15.00           0.000           0.689
+object_focused / correct     1341                  -0.50           0.028           0.000
+object_focused / incorrect    274                 -16.50           0.000           0.807

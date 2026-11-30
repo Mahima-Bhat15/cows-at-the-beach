@@ -1,0 +1,13 @@
+# Qwen3-VL needs transformers >= 4.57 (tested API: dtype=, logits_to_keep=, Qwen3VLForConditionalGeneration)
+torch>=2.4
+torchvision
+transformers>=4.57
+accelerate
+huggingface_hub
+pillow
+numpy
+pandas
+scipy
+statsmodels
+matplotlib
+tqdm

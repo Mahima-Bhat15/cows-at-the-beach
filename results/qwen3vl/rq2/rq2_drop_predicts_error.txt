@@ -1,0 +1,7 @@
+error ~ log_oal_change + C(cond)
+  log_oal_change coef=-0.433 [-0.633, -0.233] p=2.24e-05 OR=0.649 n_obs=5916 images=986 errors=683
+  (coef < 0: a bigger DROP in OAL goes with more errors)
+
+error ~ log_oal_change + C(cond) + log_area + C(cls)
+  log_oal_change coef=-0.461 [-0.683, -0.239] p=4.79e-05 OR=0.631 n_obs=5916 images=986 errors=683
+  (coef < 0: a bigger DROP in OAL goes with more errors)

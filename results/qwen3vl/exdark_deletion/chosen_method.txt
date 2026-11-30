@@ -1,0 +1,2 @@
+gi_main
+mean gain over random = 2.184 logits; beats random on 66% of images at 10% deletion
